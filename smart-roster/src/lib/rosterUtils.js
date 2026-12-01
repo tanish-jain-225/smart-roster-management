@@ -45,6 +45,13 @@ export const STATUS_META = {
   },
 };
 
+export const UNSCHEDULED_META = {
+  short: "—",
+  label: "Unscheduled (Regenerate roster)",
+  cellClass: "bg-white text-slate-400 border-dashed border-slate-300",
+  pillClass: "bg-slate-100 text-slate-500",
+};
+
 export const RULE_LABELS = {
   "365_days": "365 Days (Incl. Sun & Holidays)",
   daily_except_holidays: "Daily Except Public Holidays",

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import {
+  ArrowRight,
   CheckCircle2,
   Loader2,
   Sparkles,
@@ -12,6 +13,7 @@ export default function ConflictResolutionPanel({
   rosterId,
   conflicts = [],
   onRosterUpdated,
+  onNextStep,
 }) {
   const criticalConflicts = conflicts.filter((c) => c.severity === "critical");
   const warningConflicts = conflicts.filter((c) => c.severity === "warning");
@@ -89,6 +91,16 @@ export default function ConflictResolutionPanel({
             {warningConflicts.length} preference/streak warning(s).
           </p>
         </div>
+        {onNextStep && (
+          <button
+            type="button"
+            onClick={onNextStep}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700"
+          >
+            Next: 4. Handle Changes
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        )}
       </div>
 
       {actionError && (

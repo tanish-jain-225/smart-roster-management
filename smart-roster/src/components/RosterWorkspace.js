@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   AlertOctagon,
   AlertTriangle,
+  ArrowRight,
   Calendar,
   Download,
   Loader2,
@@ -707,9 +708,19 @@ export default function RosterWorkspace() {
                           </button>
                         ))}
                       </div>
-                      <span className="text-xs text-slate-500">
-                        Click any employee day cell to test or apply an override
-                      </span>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="text-xs text-slate-500">
+                          Click any employee day cell to override
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setTopTab("conflicts")}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700"
+                        >
+                          Next: 3. Conflicts ({summary.criticalConflicts})
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
                     </section>
 
                     {/* Active Stakeholder View */}
@@ -772,6 +783,7 @@ export default function RosterWorkspace() {
                       setRosterDetail(updated);
                       if (updated.dataset) setDataset(updated.dataset);
                     }}
+                    onNextStep={() => setTopTab("changes")}
                   />
                 )}
 
@@ -783,6 +795,8 @@ export default function RosterWorkspace() {
                       setRosterDetail(updated);
                       if (updated.dataset) setDataset(updated.dataset);
                     }}
+                    onViewRoster={() => setTopTab("planner")}
+                    onViewConflicts={() => setTopTab("conflicts")}
                   />
                 )}
 

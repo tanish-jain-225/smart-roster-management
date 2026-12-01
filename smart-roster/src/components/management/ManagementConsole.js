@@ -97,6 +97,22 @@ export default function ManagementConsole({
     [processes]
   );
 
+  const brandSplit = useMemo(() => {
+    const byBrand = new Map();
+    for (const a of assignments) {
+      if (!byBrand.has(a.brand_id)) byBrand.set(a.brand_id, new Set());
+      byBrand.get(a.brand_id).add(a.employee_id);
+    }
+    let single = 0;
+    let multi = 0;
+    for (const b of brands) {
+      const count = byBrand.get(b.id)?.size ?? 0;
+      if (count <= 1) single += 1;
+      else multi += 1;
+    }
+    return { single, multi };
+  }, [brands, assignments]);
+
   const runMutation = async (key, method, body, successText) => {
     setBusyKey(key);
     setStatusMsg(null);
@@ -174,6 +190,57 @@ export default function ManagementConsole({
           {statusMsg.text}
         </div>
       )}
+
+      {/* Organization Snapshot KPI Strip */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="text-xs font-medium text-slate-500">
+            Team &amp; Pods
+          </div>
+          <div className="mt-1 text-lg font-bold text-slate-900">
+            {employees.filter((e) => e.is_active !== false).length} active staff
+          </div>
+          <div className="text-[11px] text-slate-500">
+            {pods.length} operational pods ·{" "}
+            {pods.filter((p) => p.lead_employee_id).length} pod leads
+          </div>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="text-xs font-medium text-slate-500">
+            D2C Brands ({brands.length})
+          </div>
+          <div className="mt-1 text-lg font-bold text-slate-900">
+            {brandSplit.single} single · {brandSplit.multi} multi
+          </div>
+          <div className="text-[11px] text-slate-500">
+            {brands.length > 0
+              ? `${Math.round((brandSplit.single / brands.length) * 100)}% single-resource`
+              : "0%"}
+          </div>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="text-xs font-medium text-slate-500">
+            Processes &amp; Rules
+          </div>
+          <div className="mt-1 text-lg font-bold text-slate-900">
+            {processes.length} processes · {brandProcesses.length} rules
+          </div>
+          <div className="text-[11px] text-slate-500">
+            365-day, Daily, and No-Sun calendars
+          </div>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="text-xs font-medium text-slate-500">
+            Allocations &amp; Calendar
+          </div>
+          <div className="mt-1 text-lg font-bold text-slate-900">
+            {assignments.length} assignments
+          </div>
+          <div className="text-[11px] text-slate-500">
+            {leaves.length} leaves/comp-offs · {publicHolidays.length} holidays
+          </div>
+        </div>
+      </div>
 
       {/* 1. TEAM & PODS */}
       {subTab === "team" && (

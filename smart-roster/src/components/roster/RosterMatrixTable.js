@@ -5,6 +5,7 @@ import { Search } from "lucide-react";
 import { DAY_NAMES } from "@/lib/rosterEngine";
 import {
   STATUS_META,
+  UNSCHEDULED_META,
   buildEntryLookup,
   getDateHeaderParts,
 } from "@/lib/rosterUtils";
@@ -184,8 +185,9 @@ export default function RosterMatrixTable({
                   </td>
                   {dates.map((dateStr) => {
                     const entry = entryLookup.get(`${emp.id}::${dateStr}`);
-                    const status = entry?.status || "working";
-                    const meta = STATUS_META[status] || STATUS_META.working;
+                    const meta = entry
+                      ? STATUS_META[entry.status] || STATUS_META.working
+                      : UNSCHEDULED_META;
                     const overridden = Boolean(entry?.preference_overridden);
 
                     return (

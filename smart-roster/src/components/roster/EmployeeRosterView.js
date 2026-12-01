@@ -2,7 +2,11 @@
 
 import { useMemo, useState } from "react";
 import { DAY_NAMES, ENTRY_STATUS, getDayOfWeek } from "@/lib/rosterEngine";
-import { STATUS_META, buildEntryLookup } from "@/lib/rosterUtils";
+import {
+  STATUS_META,
+  UNSCHEDULED_META,
+  buildEntryLookup,
+} from "@/lib/rosterUtils";
 
 export default function EmployeeRosterView({
   dataset,
@@ -167,8 +171,9 @@ export default function EmployeeRosterView({
 
             {dates.map((dateStr) => {
               const entry = entryLookup.get(`${activeEmpId}::${dateStr}`);
-              const status = entry?.status || ENTRY_STATUS.WORKING;
-              const meta = STATUS_META[status] || STATUS_META.working;
+              const meta = entry
+                ? STATUS_META[entry.status] || STATUS_META.working
+                : UNSCHEDULED_META;
               const holiday = holidayByDate.get(dateStr);
               const overridden = Boolean(entry?.preference_overridden);
 
