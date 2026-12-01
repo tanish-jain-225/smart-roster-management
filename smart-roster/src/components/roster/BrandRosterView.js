@@ -128,7 +128,10 @@ export default function BrandRosterView({
           <div className="relative">
             <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" />
             <input
+              id="brand-view-search"
+              name="brandViewSearch"
               type="text"
+              aria-label="Search brand or specialist"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search brand or specialist..."
@@ -136,6 +139,9 @@ export default function BrandRosterView({
             />
           </div>
           <select
+            id="brand-staffing-filter"
+            name="brandStaffingFilter"
+            aria-label="Filter by staffing model"
             value={modelFilter}
             onChange={(e) => setModelFilter(e.target.value)}
             className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-700 outline-none focus:border-indigo-400"

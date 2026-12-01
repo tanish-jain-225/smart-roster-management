@@ -282,6 +282,7 @@ export default function RosterWorkspace() {
                     </label>
                     <select
                       id="month-select"
+                      name="month"
                       value={selectedMonth}
                       onChange={(e) => setSelectedMonth(Number(e.target.value))}
                       className="mt-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-400"
@@ -303,6 +304,7 @@ export default function RosterWorkspace() {
                     </label>
                     <select
                       id="year-select"
+                      name="year"
                       value={selectedYear}
                       onChange={(e) => setSelectedYear(Number(e.target.value))}
                       className="mt-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-400"
@@ -325,6 +327,7 @@ export default function RosterWorkspace() {
                       </label>
                       <select
                         id="saved-roster-select"
+                        name="savedRosterId"
                         value={rosterDetail?.roster?.id || ""}
                         onChange={(e) =>
                           handleSelectSavedRoster(e.target.value)
@@ -340,8 +343,13 @@ export default function RosterWorkspace() {
                     </div>
                   )}
 
-                  <label className="mb-1 flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700">
+                  <label
+                    htmlFor="strict-weekly-off-checkbox"
+                    className="mb-1 flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700"
+                  >
                     <input
+                      id="strict-weekly-off-checkbox"
+                      name="respectWeeklyOffsAsHard"
                       type="checkbox"
                       checked={respectWeeklyOffsAsHard}
                       onChange={(e) =>

@@ -78,7 +78,10 @@ export default function RosterMatrixTable({
           <div className="relative">
             <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" />
             <input
+              id="matrix-employee-search"
+              name="matrixEmployeeSearch"
               type="text"
+              aria-label="Filter employee, pod, or brand"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter employee, pod, or brand..."
@@ -86,6 +89,9 @@ export default function RosterMatrixTable({
             />
           </div>
           <select
+            id="matrix-status-filter"
+            name="matrixStatusFilter"
+            aria-label="Filter by status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-700 outline-none focus:border-indigo-400"

@@ -82,6 +82,7 @@ export default function EmployeeRosterView({
           </label>
           <select
             id="employee-selector"
+            name="selectedEmployeeId"
             value={activeEmpId}
             onChange={(e) => setSelectedEmpId(e.target.value)}
             className="w-72 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 outline-none focus:border-indigo-400 focus:bg-white"

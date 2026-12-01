@@ -193,6 +193,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
               </h3>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <input
+                  id="mgmt-pod-name"
+                  name="podName"
+                  aria-label="Pod name"
                   type="text"
                   required
                   value={podName}
@@ -201,6 +204,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
                   className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900"
                 />
                 <select
+                  id="mgmt-pod-lead"
+                  name="podLeadId"
+                  aria-label="Pod Lead"
                   value={podLeadId}
                   onChange={(e) => setPodLeadId(e.target.value)}
                   className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900"
@@ -259,6 +265,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
               </h3>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <input
+                  id="mgmt-emp-name"
+                  name="employeeName"
+                  aria-label="Employee full name"
                   type="text"
                   required
                   value={empName}
@@ -267,6 +276,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
                   className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900"
                 />
                 <input
+                  id="mgmt-emp-email"
+                  name="employeeEmail"
+                  aria-label="Employee email"
                   type="email"
                   value={empEmail}
                   onChange={(e) => setEmpEmail(e.target.value)}
@@ -274,6 +286,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
                   className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900"
                 />
                 <select
+                  id="mgmt-emp-pod"
+                  name="employeePodId"
+                  aria-label="Employee Pod"
                   value={empPodId || pods[0]?.id || ""}
                   onChange={(e) => setEmpPodId(e.target.value)}
                   className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900"
@@ -285,6 +300,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
                   ))}
                 </select>
                 <select
+                  id="mgmt-emp-off-day"
+                  name="employeeWeeklyOffDay"
+                  aria-label="Preferred weekly off day"
                   value={empOffDay}
                   onChange={(e) => setEmpOffDay(Number(e.target.value))}
                   className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900"
@@ -326,8 +344,15 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
                     {pod.name}
                   </span>
                   <div className="flex items-center gap-3">
-                    <label className="text-slate-500">Pod Lead:</label>
+                    <label
+                      htmlFor={`pod-lead-${pod.id}`}
+                      className="text-slate-500"
+                    >
+                      Pod Lead:
+                    </label>
                     <select
+                      id={`pod-lead-${pod.id}`}
+                      name={`podLead-${pod.id}`}
                       value={pod.lead_employee_id || ""}
                       onChange={(e) =>
                         runMutation(
@@ -386,6 +411,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
                       </td>
                       <td className="px-4 py-2">
                         <select
+                          id={`emp-pod-${emp.id}`}
+                          name={`empPod-${emp.id}`}
+                          aria-label={`Pod for ${emp.full_name}`}
                           value={emp.pod_id || ""}
                           onChange={(e) =>
                             runMutation(
@@ -411,6 +439,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
                       </td>
                       <td className="px-4 py-2">
                         <select
+                          id={`emp-off-${emp.id}`}
+                          name={`empOff-${emp.id}`}
+                          aria-label={`Preferred weekly off for ${emp.full_name}`}
                           value={emp.weekly_off_day}
                           onChange={(e) =>
                             runMutation(
@@ -437,6 +468,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
                       </td>
                       <td className="px-4 py-2">
                         <input
+                          id={`emp-active-${emp.id}`}
+                          name={`empActive-${emp.id}`}
+                          aria-label={`Active status for ${emp.full_name}`}
                           type="checkbox"
                           checked={emp.is_active !== false}
                           onChange={(e) =>
@@ -505,6 +539,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
                 Add Brand
               </h3>
               <input
+                id="mgmt-brand-name"
+                name="brandName"
+                aria-label="Brand name"
                 type="text"
                 required
                 value={brandName}
@@ -542,6 +579,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
                 Add Process
               </h3>
               <input
+                id="mgmt-process-name"
+                name="processName"
+                aria-label="Process name"
                 type="text"
                 required
                 value={processName}
@@ -583,6 +623,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
               </h3>
               <div className="grid grid-cols-2 gap-2">
                 <select
+                  id="mgmt-bp-brand"
+                  name="bpBrandId"
+                  aria-label="Select brand for rule"
                   value={bpBrandId || brands[0]?.id || ""}
                   onChange={(e) => setBpBrandId(e.target.value)}
                   className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs"
@@ -594,6 +637,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
                   ))}
                 </select>
                 <select
+                  id="mgmt-bp-process"
+                  name="bpProcessId"
+                  aria-label="Select process for rule"
                   value={bpProcessId || processes[0]?.id || ""}
                   onChange={(e) => setBpProcessId(e.target.value)}
                   className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs"
@@ -605,6 +651,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
                   ))}
                 </select>
                 <select
+                  id="mgmt-bp-rule"
+                  name="bpWorkingRule"
+                  aria-label="Working calendar rule"
                   value={bpRule}
                   onChange={(e) => setBpRule(e.target.value)}
                   className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs"
@@ -616,6 +665,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
                   ))}
                 </select>
                 <input
+                  id="mgmt-bp-min-staff"
+                  name="bpMinStaff"
+                  aria-label="Minimum daily staff"
                   type="number"
                   min={1}
                   max={10}
@@ -660,6 +712,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
                       </td>
                       <td className="px-4 py-2">
                         <select
+                          id={`bp-rule-${bp.id}`}
+                          name={`bpRule-${bp.id}`}
+                          aria-label={`Working rule for ${brandById.get(bp.brand_id)?.name || "brand"} ${procById.get(bp.process_id)?.name || "process"}`}
                           value={bp.working_rule}
                           onChange={(e) =>
                             runMutation(
@@ -684,6 +739,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
                       </td>
                       <td className="px-4 py-2">
                         <input
+                          id={`bp-min-${bp.id}`}
+                          name={`bpMin-${bp.id}`}
+                          aria-label={`Minimum staff for ${brandById.get(bp.brand_id)?.name || "brand"} ${procById.get(bp.process_id)?.name || "process"}`}
                           type="number"
                           min={1}
                           max={10}
@@ -754,10 +812,15 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
             className="flex flex-wrap items-end gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
           >
             <div>
-              <label className="block text-[11px] font-medium text-slate-600">
+              <label
+                htmlFor="mgmt-assign-emp"
+                className="block text-[11px] font-medium text-slate-600"
+              >
                 Employee
               </label>
               <select
+                id="mgmt-assign-emp"
+                name="assignEmployeeId"
                 value={assignEmpId || employees[0]?.id || ""}
                 onChange={(e) => setAssignEmpId(e.target.value)}
                 className="mt-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs"
@@ -770,10 +833,15 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
               </select>
             </div>
             <div>
-              <label className="block text-[11px] font-medium text-slate-600">
+              <label
+                htmlFor="mgmt-assign-brand"
+                className="block text-[11px] font-medium text-slate-600"
+              >
                 Brand
               </label>
               <select
+                id="mgmt-assign-brand"
+                name="assignBrandId"
                 value={assignBrandId || brands[0]?.id || ""}
                 onChange={(e) => setAssignBrandId(e.target.value)}
                 className="mt-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs"
@@ -786,10 +854,15 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
               </select>
             </div>
             <div>
-              <label className="block text-[11px] font-medium text-slate-600">
+              <label
+                htmlFor="mgmt-assign-process"
+                className="block text-[11px] font-medium text-slate-600"
+              >
                 Process
               </label>
               <select
+                id="mgmt-assign-process"
+                name="assignProcessId"
                 value={assignProcessId || processes[0]?.id || ""}
                 onChange={(e) => setAssignProcessId(e.target.value)}
                 className="mt-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs"
@@ -890,6 +963,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
               </h3>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 <select
+                  id="mgmt-leave-emp"
+                  name="leaveEmployeeId"
+                  aria-label="Employee for leave"
                   value={leaveEmpId || employees[0]?.id || ""}
                   onChange={(e) => setLeaveEmpId(e.target.value)}
                   className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs"
@@ -901,6 +977,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
                   ))}
                 </select>
                 <input
+                  id="mgmt-leave-date"
+                  name="leaveDate"
+                  aria-label="Leave date"
                   type="date"
                   required
                   value={leaveDate}
@@ -908,6 +987,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
                   className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs"
                 />
                 <select
+                  id="mgmt-leave-type"
+                  name="leaveType"
+                  aria-label="Leave type"
                   value={leaveType}
                   onChange={(e) => setLeaveType(e.target.value)}
                   className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs"
@@ -994,6 +1076,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
               </h3>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <input
+                  id="mgmt-holiday-date"
+                  name="holidayDate"
+                  aria-label="Public holiday date"
                   type="date"
                   required
                   value={holidayDate}
@@ -1001,6 +1086,9 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
                   className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs"
                 />
                 <input
+                  id="mgmt-holiday-name"
+                  name="holidayName"
+                  aria-label="Public holiday name"
                   type="text"
                   required
                   value={holidayName}

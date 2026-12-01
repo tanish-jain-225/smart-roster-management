@@ -224,10 +224,15 @@ export default function ChangeHandlerPanel({
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div>
-              <label className="block text-[11px] font-medium text-slate-600">
+              <label
+                htmlFor="change-employee-select"
+                className="block text-[11px] font-medium text-slate-600"
+              >
                 Employee
               </label>
               <select
+                id="change-employee-select"
+                name="changeEmployeeId"
                 value={activeEmpId}
                 onChange={(e) => setSelectedEmpId(e.target.value)}
                 className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-900"
@@ -241,10 +246,15 @@ export default function ChangeHandlerPanel({
             </div>
 
             <div>
-              <label className="block text-[11px] font-medium text-slate-600">
+              <label
+                htmlFor="change-date-select"
+                className="block text-[11px] font-medium text-slate-600"
+              >
                 Date
               </label>
               <select
+                id="change-date-select"
+                name="changeDate"
                 value={activeDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
                 className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-900"
@@ -258,10 +268,15 @@ export default function ChangeHandlerPanel({
             </div>
 
             <div>
-              <label className="block text-[11px] font-medium text-slate-600">
+              <label
+                htmlFor="change-leave-type"
+                className="block text-[11px] font-medium text-slate-600"
+              >
                 Leave / Status
               </label>
               <select
+                id="change-leave-type"
+                name="changeLeaveType"
                 value={leaveType}
                 onChange={(e) => setLeaveType(e.target.value)}
                 className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-900"
@@ -343,10 +358,15 @@ export default function ChangeHandlerPanel({
 
           <div className="space-y-3">
             <div>
-              <label className="block text-[11px] font-medium text-slate-600">
+              <label
+                htmlFor="change-brand-process"
+                className="block text-[11px] font-medium text-slate-600"
+              >
                 Brand &amp; Process
               </label>
               <select
+                id="change-brand-process"
+                name="changeBrandProcessId"
                 value={activeBp?.id || ""}
                 onChange={(e) => {
                   const bp = brandProcesses.find((x) => x.id === e.target.value);
@@ -370,10 +390,15 @@ export default function ChangeHandlerPanel({
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label className="block text-[11px] font-medium text-slate-600">
+                <label
+                  htmlFor="change-working-rule"
+                  className="block text-[11px] font-medium text-slate-600"
+                >
                   Working Rule
                 </label>
                 <select
+                  id="change-working-rule"
+                  name="changeWorkingRule"
                   value={ruleOverride || activeBp?.working_rule || ""}
                   onChange={(e) => setRuleOverride(e.target.value)}
                   className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-900"
@@ -387,10 +412,15 @@ export default function ChangeHandlerPanel({
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium text-slate-600">
+                <label
+                  htmlFor="change-min-staff"
+                  className="block text-[11px] font-medium text-slate-600"
+                >
                   Minimum Daily Staff
                 </label>
                 <input
+                  id="change-min-staff"
+                  name="changeMinStaff"
                   type="number"
                   min={1}
                   max={10}
