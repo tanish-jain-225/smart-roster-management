@@ -37,7 +37,7 @@ const STAKEHOLDER_VIEWS = [
 ];
 
 export default function RosterWorkspace() {
-  const [topTab, setTopTab] = useState("planner");
+  const [topTab, setTopTab] = useState("manage");
   const [stakeholderView, setStakeholderView] = useState("company");
   const [selectedYear, setSelectedYear] = useState(2026);
   const [selectedMonth, setSelectedMonth] = useState(12);
@@ -219,7 +219,7 @@ export default function RosterWorkspace() {
       setDataset(data.dataset);
       setSelectedYear(data.roster.year);
       setSelectedMonth(data.roster.month);
-      setTopTab("planner");
+      setTopTab("manage");
       setBanner({
         type: "success",
         text: "Restored pristine sample dataset (32 employees, 20 brands, 50 assignments) and generated a fresh December 2026 roster.",
@@ -389,10 +389,18 @@ export default function RosterWorkspace() {
             <SetupStatusPanel />
           </div>
         ) : topTab === "manage" ? (
-          <ManagementConsole
-            dataset={activeDataset}
-            onDatasetChanged={refreshDataset}
-          />
+          !activeDataset && loading ? (
+            <div className="flex items-center justify-center rounded-2xl border border-slate-200 bg-white p-12 text-sm text-slate-500">
+              <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
+              Loading workspace...
+            </div>
+          ) : (
+            <ManagementConsole
+              dataset={activeDataset}
+              onDatasetChanged={refreshDataset}
+              onNextStep={() => setTopTab("planner")}
+            />
+          )
         ) : (
           <>
             {/* Generation & Roster Controls */}

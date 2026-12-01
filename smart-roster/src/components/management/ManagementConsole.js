@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import {
+  ArrowRight,
   Building2,
   CalendarOff,
   Link2,
@@ -20,7 +21,11 @@ const SUB_TABS = [
   { id: "availability", label: "Leaves & Holidays", Icon: CalendarOff },
 ];
 
-export default function ManagementConsole({ dataset, onDatasetChanged }) {
+export default function ManagementConsole({
+  dataset,
+  onDatasetChanged,
+  onNextStep,
+}) {
   const [subTab, setSubTab] = useState("team");
   const [busyKey, setBusyKey] = useState(null);
   const [statusMsg, setStatusMsg] = useState(null);
@@ -129,7 +134,7 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {SUB_TABS.map(({ id, label, Icon }) => (
             <button
               key={id}
@@ -145,6 +150,16 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
               {label}
             </button>
           ))}
+          {onNextStep && (
+            <button
+              type="button"
+              onClick={onNextStep}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700"
+            >
+              Next: 2. Roster Views
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          )}
         </div>
       </div>
 
