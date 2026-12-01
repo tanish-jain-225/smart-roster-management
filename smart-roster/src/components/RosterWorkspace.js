@@ -20,6 +20,7 @@ import EmployeeRosterView from "@/components/roster/EmployeeRosterView";
 import EntryEditModal from "@/components/roster/EntryEditModal";
 import ChangeHandlerPanel from "@/components/roster/ChangeHandlerPanel";
 import ConflictResolutionPanel from "@/components/roster/ConflictResolutionPanel";
+import ManagementConsole from "@/components/management/ManagementConsole";
 import {
   MONTH_NAMES,
   exportRosterToCsv,
@@ -184,6 +185,18 @@ export default function RosterWorkspace() {
   const summary = rosterDetail?.summary;
   const activeDataset = rosterDetail?.dataset || dataset;
 
+  const refreshDataset = useCallback(async () => {
+    const wsRes = await fetch("/api/workspace", { cache: "no-store" });
+    if (!wsRes.ok) return;
+    const ws = await wsRes.json();
+    setDataset(ws);
+
+    if (rosterDetail?.roster?.id) {
+      const detail = await loadRosterById(rosterDetail.roster.id);
+      setRosterDetail(detail);
+    }
+  }, [rosterDetail, loadRosterById]);
+
   const coveragePct = useMemo(() => {
     if (!summary?.totalOperatingSlots) return "0.0";
     return (
@@ -222,6 +235,17 @@ export default function RosterWorkspace() {
             </button>
             <button
               type="button"
+              onClick={() => setTopTab("manage")}
+              className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
+                topTab === "manage"
+                  ? "bg-indigo-600 text-white"
+                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+              }`}
+            >
+              Team, Brands &amp; Rules
+            </button>
+            <button
+              type="button"
               onClick={() => setTopTab("diagnostics")}
               className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
                 topTab === "diagnostics"
@@ -238,6 +262,11 @@ export default function RosterWorkspace() {
       <main className="mx-auto max-w-[1440px] space-y-6 px-6 py-6">
         {topTab === "diagnostics" ? (
           <SetupStatusPanel />
+        ) : topTab === "manage" ? (
+          <ManagementConsole
+            dataset={activeDataset}
+            onDatasetChanged={refreshDataset}
+          />
         ) : (
           <>
             {/* Generation & Roster Controls */}
