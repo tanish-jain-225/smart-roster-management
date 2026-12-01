@@ -91,7 +91,13 @@ export default function BrandRosterView({
         };
       })
       .filter((row) => {
-        if (modelFilter !== "all" && row.staffingModel !== modelFilter) {
+        if (modelFilter === "gaps" && row.totalIssueDays === 0) {
+          return false;
+        }
+        if (
+          (modelFilter === "single" || modelFilter === "multi") &&
+          row.staffingModel !== modelFilter
+        ) {
           return false;
         }
         if (q) {
@@ -146,9 +152,10 @@ export default function BrandRosterView({
             onChange={(e) => setModelFilter(e.target.value)}
             className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-700 outline-none focus:border-indigo-400"
           >
-            <option value="all">All Staffing Models</option>
+            <option value="all">All Brands</option>
             <option value="single">Single-Resource Brands</option>
             <option value="multi">Multi-Employee Brands</option>
+            <option value="gaps">Brands With Coverage Gaps</option>
           </select>
         </div>
       </div>

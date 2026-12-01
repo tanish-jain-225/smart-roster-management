@@ -20,11 +20,13 @@ export default function ConflictResolutionPanel({
   const [explainingKey, setExplainingKey] = useState(null);
   const [explanations, setExplanations] = useState({});
   const [actionError, setActionError] = useState(null);
+  const [actionSuccess, setActionSuccess] = useState(null);
 
   const handleAssignBackup = async (conflict, backup) => {
     const key = `${conflict.conflict_date}-${conflict.brand_id}-${conflict.process_id}-${backup.employee_id}`;
     setAssigningKey(key);
     setActionError(null);
+    setActionSuccess(null);
 
     try {
       const res = await fetch(`/api/rosters/${rosterId}/simulate-change`, {
@@ -41,6 +43,9 @@ export default function ConflictResolutionPanel({
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to assign backup");
       onRosterUpdated(data);
+      setActionSuccess(
+        `Assigned ${backup.full_name} for ${conflict.conflict_date}. Remaining critical conflicts: ${data.summary?.criticalConflicts ?? 0}.`
+      );
     } catch (err) {
       setActionError(
         err instanceof Error ? err.message : "Backup assignment failed"
@@ -89,6 +94,12 @@ export default function ConflictResolutionPanel({
       {actionError && (
         <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">
           {actionError}
+        </div>
+      )}
+
+      {actionSuccess && (
+        <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-800">
+          {actionSuccess}
         </div>
       )}
 

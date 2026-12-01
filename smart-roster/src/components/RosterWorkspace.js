@@ -221,39 +221,72 @@ export default function RosterWorkspace() {
             </h1>
           </div>
 
-          <nav className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setTopTab("planner")}
-              className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
-                topTab === "planner"
-                  ? "bg-indigo-600 text-white"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-              }`}
-            >
-              Roster Views
-            </button>
+          <nav className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               onClick={() => setTopTab("manage")}
-              className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
+              className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${
                 topTab === "manage"
                   ? "bg-indigo-600 text-white"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
             >
-              Team, Brands &amp; Rules
+              1. Team &amp; Rules
             </button>
             <button
               type="button"
-              onClick={() => setTopTab("diagnostics")}
-              className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
-                topTab === "diagnostics"
+              onClick={() => setTopTab("planner")}
+              className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${
+                topTab === "planner"
                   ? "bg-indigo-600 text-white"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
             >
-              System Diagnostics
+              2. Roster Views
+            </button>
+            <button
+              type="button"
+              onClick={() => setTopTab("conflicts")}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition ${
+                topTab === "conflicts"
+                  ? "bg-indigo-600 text-white"
+                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+              }`}
+            >
+              3. Conflicts &amp; Fixes
+              {summary && (
+                <span
+                  className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                    summary.criticalConflicts > 0
+                      ? "bg-rose-100 text-rose-800"
+                      : "bg-emerald-100 text-emerald-800"
+                  }`}
+                >
+                  {summary.criticalConflicts}
+                </span>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => setTopTab("changes")}
+              className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${
+                topTab === "changes"
+                  ? "bg-indigo-600 text-white"
+                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+              }`}
+            >
+              4. Handle Changes
+            </button>
+            <button
+              type="button"
+              onClick={() => setTopTab("diagnostics")}
+              className={`rounded-lg px-3 py-2 text-xs font-medium transition ${
+                topTab === "diagnostics"
+                  ? "bg-slate-900 text-white"
+                  : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+              }`}
+            >
+              System Check
             </button>
           </nav>
         </div>
@@ -491,7 +524,11 @@ export default function RosterWorkspace() {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                  <button
+                    type="button"
+                    onClick={() => setTopTab("conflicts")}
+                    className="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-rose-300"
+                  >
                     <div className="flex items-center justify-between text-xs font-medium text-slate-500">
                       Critical Conflicts
                       <AlertOctagon className="h-4 w-4 text-rose-500" />
@@ -508,9 +545,9 @@ export default function RosterWorkspace() {
                     <div className="text-[11px] text-slate-500">
                       {summary.isPublishReady
                         ? "Ready to publish"
-                        : "Blocks publish"}
+                        : "Click to inspect & resolve"}
                     </div>
-                  </div>
+                  </button>
 
                   <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                     <div className="flex items-center justify-between text-xs font-medium text-slate-500">
@@ -526,91 +563,104 @@ export default function RosterWorkspace() {
                   </div>
                 </section>
 
-                {/* 5 Stakeholder View Switcher */}
-                <section className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
-                  {STAKEHOLDER_VIEWS.map((view) => (
-                    <button
-                      key={view.id}
-                      type="button"
-                      onClick={() => setStakeholderView(view.id)}
-                      className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
-                        stakeholderView === view.id
-                          ? "bg-slate-900 text-white shadow-xs"
-                          : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
-                      }`}
-                    >
-                      {view.label}
-                    </button>
-                  ))}
-                </section>
+                {topTab === "planner" && (
+                  <>
+                    {/* 5 Stakeholder View Switcher */}
+                    <section className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {STAKEHOLDER_VIEWS.map((view) => (
+                          <button
+                            key={view.id}
+                            type="button"
+                            onClick={() => setStakeholderView(view.id)}
+                            className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                              stakeholderView === view.id
+                                ? "bg-slate-900 text-white shadow-xs"
+                                : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+                            }`}
+                          >
+                            {view.label}
+                          </button>
+                        ))}
+                      </div>
+                      <span className="text-xs text-slate-500">
+                        Click any employee day cell to test or apply an override
+                      </span>
+                    </section>
 
-                {/* Active Stakeholder View */}
-                {stakeholderView === "company" && (
-                  <RosterMatrixTable
-                    title="Company-Wide Monthly Roster"
-                    subtitle={`Complete schedule across all ${activeDataset.pods.length} operational pods and ${summary.totalEmployees} active employees · Click any cell to override`}
-                    employees={activeDataset.employees}
-                    pods={activeDataset.pods}
-                    dates={rosterDetail.dates}
-                    entries={rosterDetail.entries}
-                    publicHolidays={activeDataset.publicHolidays}
-                    assignments={activeDataset.assignments}
-                    brands={activeDataset.brands}
-                    onCellClick={setEditTarget}
+                    {/* Active Stakeholder View */}
+                    {stakeholderView === "company" && (
+                      <RosterMatrixTable
+                        title="Company-Wide Monthly Roster"
+                        subtitle={`Complete schedule across all ${activeDataset.pods.length} operational pods and ${summary.totalEmployees} active employees · Click any cell to override`}
+                        employees={activeDataset.employees}
+                        pods={activeDataset.pods}
+                        dates={rosterDetail.dates}
+                        entries={rosterDetail.entries}
+                        publicHolidays={activeDataset.publicHolidays}
+                        assignments={activeDataset.assignments}
+                        brands={activeDataset.brands}
+                        onCellClick={setEditTarget}
+                      />
+                    )}
+
+                    {stakeholderView === "pod" && (
+                      <PodRosterView
+                        dataset={activeDataset}
+                        dates={rosterDetail.dates}
+                        entries={rosterDetail.entries}
+                        onCellClick={setEditTarget}
+                      />
+                    )}
+
+                    {stakeholderView === "brand" && (
+                      <BrandRosterView
+                        dataset={activeDataset}
+                        dates={rosterDetail.dates}
+                        dailyCoverage={rosterDetail.dailyCoverage}
+                      />
+                    )}
+
+                    {stakeholderView === "process" && (
+                      <ProcessRosterView
+                        dataset={activeDataset}
+                        dates={rosterDetail.dates}
+                        dailyCoverage={rosterDetail.dailyCoverage}
+                      />
+                    )}
+
+                    {stakeholderView === "employee" && (
+                      <EmployeeRosterView
+                        dataset={activeDataset}
+                        dates={rosterDetail.dates}
+                        entries={rosterDetail.entries}
+                        onCellClick={setEditTarget}
+                      />
+                    )}
+                  </>
+                )}
+
+                {topTab === "conflicts" && (
+                  <ConflictResolutionPanel
+                    rosterId={rosterDetail.roster.id}
+                    conflicts={rosterDetail.conflicts}
+                    onRosterUpdated={(updated) => {
+                      setRosterDetail(updated);
+                      if (updated.dataset) setDataset(updated.dataset);
+                    }}
                   />
                 )}
 
-                {stakeholderView === "pod" && (
-                  <PodRosterView
+                {topTab === "changes" && (
+                  <ChangeHandlerPanel
+                    rosterDetail={rosterDetail}
                     dataset={activeDataset}
-                    dates={rosterDetail.dates}
-                    entries={rosterDetail.entries}
-                    onCellClick={setEditTarget}
+                    onRosterUpdated={(updated) => {
+                      setRosterDetail(updated);
+                      if (updated.dataset) setDataset(updated.dataset);
+                    }}
                   />
                 )}
-
-                {stakeholderView === "brand" && (
-                  <BrandRosterView
-                    dataset={activeDataset}
-                    dates={rosterDetail.dates}
-                    dailyCoverage={rosterDetail.dailyCoverage}
-                  />
-                )}
-
-                {stakeholderView === "process" && (
-                  <ProcessRosterView
-                    dataset={activeDataset}
-                    dates={rosterDetail.dates}
-                    dailyCoverage={rosterDetail.dailyCoverage}
-                  />
-                )}
-
-                {stakeholderView === "employee" && (
-                  <EmployeeRosterView
-                    dataset={activeDataset}
-                    dates={rosterDetail.dates}
-                    entries={rosterDetail.entries}
-                    onCellClick={setEditTarget}
-                  />
-                )}
-
-                <ChangeHandlerPanel
-                  rosterDetail={rosterDetail}
-                  dataset={activeDataset}
-                  onRosterUpdated={(updated) => {
-                    setRosterDetail(updated);
-                    if (updated.dataset) setDataset(updated.dataset);
-                  }}
-                />
-
-                <ConflictResolutionPanel
-                  rosterId={rosterDetail.roster.id}
-                  conflicts={rosterDetail.conflicts}
-                  onRosterUpdated={(updated) => {
-                    setRosterDetail(updated);
-                    if (updated.dataset) setDataset(updated.dataset);
-                  }}
-                />
 
                 {editTarget && (
                   <EntryEditModal
