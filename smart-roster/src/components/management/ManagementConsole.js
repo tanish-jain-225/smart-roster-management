@@ -739,6 +739,7 @@ export default function ManagementConsole({ dataset, onDatasetChanged }) {
                       </td>
                       <td className="px-4 py-2">
                         <input
+                          key={`${bp.id}-${bp.min_staff}`}
                           id={`bp-min-${bp.id}`}
                           name={`bpMin-${bp.id}`}
                           aria-label={`Minimum staff for ${brandById.get(bp.brand_id)?.name || "brand"} ${procById.get(bp.process_id)?.name || "process"}`}

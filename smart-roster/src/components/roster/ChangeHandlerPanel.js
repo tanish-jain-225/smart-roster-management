@@ -190,7 +190,7 @@ export default function ChangeHandlerPanel({
             className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-800 hover:bg-indigo-100"
           >
             <Zap className="h-3.5 w-3.5" />
-            Demo: Single-Resource Gap (Diya Nair · Dec 11)
+            Demo: Single-Resource Gap (Diya Nair · {dates[10] || "Day 11"})
           </button>
           <button
             type="button"
@@ -198,7 +198,7 @@ export default function ChangeHandlerPanel({
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
           >
             <Zap className="h-3.5 w-3.5" />
-            Demo: 1-of-3 Multi-Resource (Kabir · Dec 16)
+            Demo: 1-of-3 Multi-Resource (Kabir · {dates[15] || "Day 16"})
           </button>
         </div>
       </div>

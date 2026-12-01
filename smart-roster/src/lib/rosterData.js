@@ -1,4 +1,4 @@
-import { validateRoster } from "@/lib/rosterEngine";
+import { validateRoster } from "./rosterEngine.js";
 
 /**
  * Fetches all planning entities needed for roster generation, validation, and UI views.
