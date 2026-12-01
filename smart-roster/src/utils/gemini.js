@@ -1,6 +1,11 @@
 import { GoogleGenAI } from "@google/genai";
 
-const DEFAULT_MODEL = "gemini-2.5-flash";
+const MODEL_CANDIDATES = [
+  "gemini-3.8-flash",
+  "gemini-3.5-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
+];
 
 /**
  * Returns a configured server-side Gemini client, or null if GEMINI_API_KEY is unset.
@@ -20,13 +25,25 @@ export async function explainConflictWithGemini(conflictContext) {
     throw new Error("GEMINI_API_KEY is not configured.");
   }
 
-  const response = await ai.models.generateContent({
-    model: DEFAULT_MODEL,
-    contents: [
-      "You are an operations scheduling assistant. Explain the roster conflict concisely and suggest practical resolution options.",
-      JSON.stringify(conflictContext, null, 2),
-    ].join("\n\n"),
-  });
+  const prompt = [
+    "You are an operations scheduling assistant. Explain the roster conflict concisely in 2-3 sentences and suggest practical resolution steps.",
+    JSON.stringify(conflictContext, null, 2),
+  ].join("\n\n");
 
-  return response.text;
+  let lastError;
+  for (const model of MODEL_CANDIDATES) {
+    try {
+      const response = await ai.models.generateContent({
+        model,
+        contents: prompt,
+      });
+      if (response?.text) {
+        return response.text;
+      }
+    } catch (err) {
+      lastError = err;
+    }
+  }
+
+  throw lastError || new Error("No Gemini model was able to respond.");
 }

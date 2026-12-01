@@ -5,7 +5,6 @@ import {
   AlertOctagon,
   AlertTriangle,
   Calendar,
-  CheckCircle2,
   Download,
   Loader2,
   Play,
@@ -18,6 +17,9 @@ import PodRosterView from "@/components/roster/PodRosterView";
 import BrandRosterView from "@/components/roster/BrandRosterView";
 import ProcessRosterView from "@/components/roster/ProcessRosterView";
 import EmployeeRosterView from "@/components/roster/EmployeeRosterView";
+import EntryEditModal from "@/components/roster/EntryEditModal";
+import ChangeHandlerPanel from "@/components/roster/ChangeHandlerPanel";
+import ConflictResolutionPanel from "@/components/roster/ConflictResolutionPanel";
 import {
   MONTH_NAMES,
   exportRosterToCsv,
@@ -45,6 +47,7 @@ export default function RosterWorkspace() {
   const [generating, setGenerating] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [banner, setBanner] = useState(null);
+  const [editTarget, setEditTarget] = useState(null);
 
   const loadRosterById = useCallback(async (id) => {
     const res = await fetch(`/api/rosters/${id}`, { cache: "no-store" });
@@ -188,18 +191,6 @@ export default function RosterWorkspace() {
       100
     ).toFixed(1);
   }, [summary]);
-
-  const criticalConflicts = useMemo(
-    () =>
-      (rosterDetail?.conflicts || []).filter((c) => c.severity === "critical"),
-    [rosterDetail]
-  );
-
-  const warningConflicts = useMemo(
-    () =>
-      (rosterDetail?.conflicts || []).filter((c) => c.severity === "warning"),
-    [rosterDetail]
-  );
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -520,7 +511,7 @@ export default function RosterWorkspace() {
                 {stakeholderView === "company" && (
                   <RosterMatrixTable
                     title="Company-Wide Monthly Roster"
-                    subtitle={`Complete schedule across all ${activeDataset.pods.length} operational pods and ${summary.totalEmployees} active employees`}
+                    subtitle={`Complete schedule across all ${activeDataset.pods.length} operational pods and ${summary.totalEmployees} active employees · Click any cell to override`}
                     employees={activeDataset.employees}
                     pods={activeDataset.pods}
                     dates={rosterDetail.dates}
@@ -528,6 +519,7 @@ export default function RosterWorkspace() {
                     publicHolidays={activeDataset.publicHolidays}
                     assignments={activeDataset.assignments}
                     brands={activeDataset.brands}
+                    onCellClick={setEditTarget}
                   />
                 )}
 
@@ -536,6 +528,7 @@ export default function RosterWorkspace() {
                     dataset={activeDataset}
                     dates={rosterDetail.dates}
                     entries={rosterDetail.entries}
+                    onCellClick={setEditTarget}
                   />
                 )}
 
@@ -560,80 +553,45 @@ export default function RosterWorkspace() {
                     dataset={activeDataset}
                     dates={rosterDetail.dates}
                     entries={rosterDetail.entries}
+                    onCellClick={setEditTarget}
                   />
                 )}
 
-                {/* Detected Conflicts & Warnings Preview */}
-                <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                    <div>
-                      <h3 className="text-sm font-semibold text-slate-900">
-                        Conflict &amp; Validation Summary
-                      </h3>
-                      <p className="text-xs text-slate-500">
-                        {criticalConflicts.length} critical gap(s) and{" "}
-                        {warningConflicts.length} preference/streak warning(s)
-                        detected.
-                      </p>
-                    </div>
-                  </div>
+                <ChangeHandlerPanel
+                  rosterDetail={rosterDetail}
+                  dataset={activeDataset}
+                  onRosterUpdated={(updated) => {
+                    setRosterDetail(updated);
+                    if (updated.dataset) setDataset(updated.dataset);
+                  }}
+                />
 
-                  {criticalConflicts.length === 0 ? (
-                    <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-800">
-                      <CheckCircle2 className="h-4 w-4" />
-                      All client coverage requirements are satisfied for this
-                      month.
-                    </div>
-                  ) : (
-                    <div className="mt-4 space-y-2.5">
-                      {criticalConflicts.map((c, idx) => (
-                        <div
-                          key={`${c.conflict_date}-${c.brand_id}-${c.process_id}-${idx}`}
-                          className="rounded-xl border border-rose-200 bg-rose-50/70 p-3.5 text-xs"
-                        >
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="font-semibold text-rose-900">
-                              {c.message}
-                            </span>
-                            <span className="rounded bg-rose-200/70 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-rose-900">
-                              {c.conflict_type.replace(/_/g, " ")}
-                            </span>
-                          </div>
-                          {c.suggested_backups?.length > 0 && (
-                            <div className="mt-1.5 text-[11px] text-rose-800">
-                              Suggested pod backups:{" "}
-                              {c.suggested_backups
-                                .map(
-                                  (b) =>
-                                    `${b.full_name} (${b.same_pod ? "Same Pod" : "Cross-Pod"}, ${b.assigned_brand_count} brands)`
-                                )
-                                .join(" · ")}
-                            </div>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  )}
+                <ConflictResolutionPanel
+                  rosterId={rosterDetail.roster.id}
+                  conflicts={rosterDetail.conflicts}
+                  onRosterUpdated={(updated) => {
+                    setRosterDetail(updated);
+                    if (updated.dataset) setDataset(updated.dataset);
+                  }}
+                />
 
-                  {warningConflicts.length > 0 && (
-                    <details className="mt-4">
-                      <summary className="cursor-pointer text-xs font-semibold text-amber-800">
-                        View {warningConflicts.length} preference / consecutive
-                        working day warnings
-                      </summary>
-                      <div className="mt-2 max-h-60 space-y-1.5 overflow-y-auto">
-                        {warningConflicts.slice(0, 50).map((w, idx) => (
-                          <div
-                            key={`${w.conflict_date}-${w.employee_id}-${idx}`}
-                            className="rounded-lg border border-amber-200 bg-amber-50/60 px-3 py-2 text-xs text-amber-900"
-                          >
-                            {w.message}
-                          </div>
-                        ))}
-                      </div>
-                    </details>
-                  )}
-                </section>
+                {editTarget && (
+                  <EntryEditModal
+                    rosterId={rosterDetail.roster.id}
+                    target={editTarget}
+                    dataset={activeDataset}
+                    onClose={() => setEditTarget(null)}
+                    onSaved={(updated) => {
+                      setRosterDetail(updated);
+                      if (updated.dataset) setDataset(updated.dataset);
+                      setEditTarget(null);
+                      setBanner({
+                        type: "success",
+                        text: `Updated ${editTarget.employee.full_name} on ${editTarget.workDate} and re-validated all brand coverage.`,
+                      });
+                    }}
+                  />
+                )}
               </>
             )}
           </>
