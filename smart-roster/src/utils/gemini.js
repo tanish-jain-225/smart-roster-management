@@ -1,11 +1,22 @@
 import { GoogleGenAI } from "@google/genai";
 
 const MODEL_CANDIDATES = [
-  "gemini-3.8-flash",
-  "gemini-3.5-flash",
   "gemini-3.5-flash-lite",
   "gemini-3.1-flash-lite",
+  "gemini-3.5-flash",
+  "gemini-3.8-flash",
 ];
+
+const PER_MODEL_TIMEOUT_MS = 6000;
+
+function withTimeout(promise, ms) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) =>
+      setTimeout(() => reject(new Error("Gemini model request timed out")), ms)
+    ),
+  ]);
+}
 
 /**
  * Returns a configured server-side Gemini client, or null if GEMINI_API_KEY is unset.
@@ -33,10 +44,13 @@ export async function explainConflictWithGemini(conflictContext) {
   let lastError;
   for (const model of MODEL_CANDIDATES) {
     try {
-      const response = await ai.models.generateContent({
-        model,
-        contents: prompt,
-      });
+      const response = await withTimeout(
+        ai.models.generateContent({
+          model,
+          contents: prompt,
+        }),
+        PER_MODEL_TIMEOUT_MS
+      );
       if (response?.text) {
         return response.text;
       }
