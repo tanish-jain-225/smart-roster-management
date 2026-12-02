@@ -1,8 +1,6 @@
 /**
- * Deterministic Monthly Roster Generator, Validator, and Change-Impact Analyzer.
- *
- * Designed as pure functions so both Next.js API routes and client-side
- * interactive previews/tests can run identical scheduling and validation logic.
+ * Monthly roster generation, validation, and change-impact helpers.
+ * Kept as pure functions so API routes, unit tests, and client previews share identical logic.
  */
 
 export const WORKING_RULES = {

@@ -1,33 +1,21 @@
-# Smart Roster Management App (`smart-roster/`)
+# smart-roster
 
-Next.js 16 + Supabase + Gemini application for the Smart Roster Management System.
-See the root [README.md](../README.md) for full architecture notes, feature overview, and the "Tell Us How You Think" design responses.
+Next.js 16 + Supabase + Gemini application for the Smart Roster Management System. See the root [README.md](../README.md) for architecture notes, sample data assumptions, and answers to the design questions.
 
-## Quick Commands
+## Commands
 
 ```bash
-# Install dependencies
 npm install
-
-# Run deterministic scheduling engine unit tests
-npm test
-
-# Run ESLint
-npm run lint
-
-# Seed 32-employee, 20-brand sample data (after running supabase/schema.sql & permissions.sql)
-npm run seed
-
-# Start local dev server
-npm run dev
-
-# Build for production
-npm run build
+npm test        # scheduling & conflict engine unit tests
+npm run lint    # ESLint
+npm run seed    # seed sample dataset (run schema.sql & permissions.sql first)
+npm run dev     # local dev server
+npm run build   # production build
 ```
 
-## Environment Variables
+## Environment
 
-Copy `.env.example` to `.env.local`:
+Copy `.env.example` to `.env.local` and fill in your credentials:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
