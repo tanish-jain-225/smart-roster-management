@@ -12,6 +12,7 @@ import {
   RefreshCw,
   RotateCcw,
   ShieldCheck,
+  X,
 } from "lucide-react";
 import SetupStatusPanel from "@/components/SetupStatusPanel";
 import RosterMatrixTable from "@/components/roster/RosterMatrixTable";
@@ -561,7 +562,7 @@ export default function RosterWorkspace() {
 
               {banner && (
                 <div
-                  className={`mt-4 rounded-xl border px-4 py-3 text-xs font-medium ${
+                  className={`mt-4 flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-xs font-medium ${
                     banner.type === "error"
                       ? "border-rose-200 bg-rose-50 text-rose-800"
                       : banner.type === "warning"
@@ -569,7 +570,15 @@ export default function RosterWorkspace() {
                         : "border-emerald-200 bg-emerald-50 text-emerald-800"
                   }`}
                 >
-                  {banner.text}
+                  <span>{banner.text}</span>
+                  <button
+                    type="button"
+                    onClick={() => setBanner(null)}
+                    aria-label="Dismiss message"
+                    className="rounded p-0.5 opacity-70 hover:opacity-100"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
                 </div>
               )}
             </section>
@@ -782,6 +791,7 @@ export default function RosterWorkspace() {
                     onRosterUpdated={(updated) => {
                       setRosterDetail(updated);
                       if (updated.dataset) setDataset(updated.dataset);
+                      setBanner(null);
                     }}
                     onNextStep={() => setTopTab("changes")}
                   />
@@ -794,6 +804,7 @@ export default function RosterWorkspace() {
                     onRosterUpdated={(updated) => {
                       setRosterDetail(updated);
                       if (updated.dataset) setDataset(updated.dataset);
+                      setBanner(null);
                     }}
                     onViewRoster={() => setTopTab("planner")}
                     onViewConflicts={() => setTopTab("conflicts")}

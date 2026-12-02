@@ -57,8 +57,11 @@ export default function ConflictResolutionPanel({
     }
   };
 
-  const handleExplainConflict = async (conflict, idx) => {
-    const key = `${conflict.conflict_date}-${idx}`;
+  const getConflictKey = (c) =>
+    `${c.conflict_date}-${c.brand_id || ""}-${c.process_id || ""}-${c.conflict_type}`;
+
+  const handleExplainConflict = async (conflict) => {
+    const key = getConflictKey(conflict);
     setExplainingKey(key);
     setActionError(null);
     try {
@@ -118,18 +121,20 @@ export default function ConflictResolutionPanel({
       {criticalConflicts.length === 0 ? (
         <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-800">
           <CheckCircle2 className="h-4 w-4" />
-          All client coverage requirements are satisfied for this month.
+          All client coverage requirements are satisfied for this month — you
+          can now click <strong>Publish Roster</strong> above or proceed to{" "}
+          <strong>4. Handle Changes</strong>.
         </div>
       ) : (
         <div className="mt-4 space-y-3">
-          {criticalConflicts.map((c, idx) => {
-            const explainKey = `${c.conflict_date}-${idx}`;
+          {criticalConflicts.map((c) => {
+            const explainKey = getConflictKey(c);
             const explanation = explanations[explainKey];
             const isExplaining = explainingKey === explainKey;
 
             return (
               <div
-                key={`${c.conflict_date}-${c.brand_id}-${c.process_id}-${idx}`}
+                key={explainKey}
                 className="rounded-xl border border-rose-200 bg-rose-50/70 p-4 text-xs"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
@@ -144,7 +149,7 @@ export default function ConflictResolutionPanel({
 
                   <button
                     type="button"
-                    onClick={() => handleExplainConflict(c, idx)}
+                    onClick={() => handleExplainConflict(c)}
                     disabled={isExplaining}
                     className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-indigo-700 transition hover:bg-indigo-50 disabled:opacity-60"
                   >
